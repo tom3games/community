@@ -136,6 +136,10 @@ h2{font-size:clamp(23px,6vw,29px);line-height:1.3;margin:0 0 10px;font-weight:80
 .copy svg{width:16px;height:16px}
 .tok .cta{grid-column:1/-1;justify-content:center}
 .cta2{background:#fff;color:var(--ink)}
+.appst{display:flex;width:fit-content;flex-direction:column;align-items:center;gap:4px;margin:14px 0 0;background:#000;color:#fff;text-decoration:none;border:3px solid var(--ink);border-radius:20px;padding:11px 34px;box-shadow:0 6px 0 var(--ink)}
+.appst-s{font-weight:800;font-size:13px;opacity:.85}
+.appst img{display:block;height:44px;width:auto}
+.appst:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .tnote{grid-column:1/-1;margin:0;font-size:14px;line-height:1.6;color:var(--ink2)}
 .tok-clay::before{background:repeating-linear-gradient(-45deg,transparent 0 22px,#FBE3D2 22px 24px)}
 
@@ -228,6 +232,7 @@ footer a{font-weight:800;color:var(--ink)}
     <span data-lang="en">Open TOM3 on <span class="nw">Pump.fun</span></span><span data-lang="ko" hidden><span class="nw">Pump.fun</span>에서 TOM3 보기</span><span data-lang="pt" hidden>Abrir TOM3 no <span class="nw">Pump.fun</span></span><span data-lang="de" hidden>TOM3 auf <span class="nw">Pump.fun</span> öffnen</span><span data-lang="id" hidden>Buka TOM3 di <span class="nw">Pump.fun</span></span><span data-lang="fr" hidden>Ouvrir TOM3 sur <span class="nw">Pump.fun</span></span><span data-lang="pl" hidden>Otwórz TOM3 na <span class="nw">Pump.fun</span></span><span data-lang="ru" hidden>Открыть TOM3 на <span class="nw">Pump.fun</span></span>
     <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
+  <a class="appst" id="appst" href="https://apps.apple.com/us/developer/tomoki-kariya/id6787612491" rel="noopener" target="_blank"><span class="appst-s" data-lang="en">I make phone apps too</span><span class="appst-s" data-lang="ko" hidden>스마트폰 앱도 만들고 있어요</span><span class="appst-s" data-lang="pt" hidden>Também faço apps para celular</span><span class="appst-s" data-lang="de" hidden>Ich mache auch Handy-Apps</span><span class="appst-s" data-lang="id" hidden>Saya juga membuat aplikasi ponsel</span><span class="appst-s" data-lang="fr" hidden>Je fais aussi des applis mobiles</span><span class="appst-s" data-lang="pl" hidden>Robię też aplikacje na telefon</span><span class="appst-s" data-lang="ru" hidden>Я также делаю приложения для телефона</span><img id="appstImg" src="img/appstore-en-us.svg" alt="App Store" height="44" decoding="async"></a>
   <div class="art">
     <img src="img/hero-960.webp" srcset="img/hero-960.webp 960w, img/hero-1536.webp 1536w" sizes="(max-width:760px) 100vw, 720px" width="1536" height="1024" alt="" fetchpriority="high">
   </div>
@@ -374,6 +379,7 @@ footer a{font-weight:800;color:var(--ink)}
     document.querySelectorAll('[data-home]').forEach(function(a){a.href='https://tom3games.com/'+(SITE[x]||'en')+'/'});
     ['copy','copy2'].forEach(function(id){document.querySelector('#'+id+' [data-lang="'+x+'"]').textContent=COPY[x][0]});
     belt(x);
+    var ap=document.getElementById('appst');ap.href='https://apps.apple.com/'+(x==='ko'?'kr':'us')+'/developer/tomoki-kariya/id6787612491';document.getElementById('appstImg').src='img/appstore-'+(x==='ko'?'ko-kr':'en-us')+'.svg';document.getElementById('appstImg').alt=x==='ko'?'App Store에서 앱 보기':'See my apps on the App Store';
   }
   function openSw(o){swl.hidden=!o;swb.setAttribute('aria-expanded',o)}
   swb.onclick=function(e){e.stopPropagation();openSw(swl.hidden)};
