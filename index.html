@@ -10,117 +10,303 @@
 <meta property="og:title" content="TOM3, a token from the tom3games community">
 <meta property="og:description" content="Started on Pump.fun by people who wanted to support tom3games.">
 <meta property="og:url" content="https://tom3games.github.io/community/">
-<meta property="og:image" content="https://tom3games.github.io/community/og.png">
+<meta property="og:image" content="https://tom3games.github.io/community/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFE9A8">
 <link rel="icon" href="https://tom3games.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Jua&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#10140f;--fg:#eef3e8;--sub:#a9b5a0;--lime:#9be22d;--line:#2a3326}
+:root{
+  --sky:#FFE9A8;--sky2:#FFF5D6;--peach:#FFD3B0;--coral:#FF7E5F;--mint:#8FE0AE;--mintd:#1F7A4A;
+  --ink:#3A2618;--ink2:#6B5040;--card:#FFFCF2;--line:#F0D9A8;
+  --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.75 var(--round);font-weight:500;
+  background:radial-gradient(1200px 600px at 80% -10%,#FFF8E2 0,transparent 60%),linear-gradient(180deg,var(--sky) 0,var(--sky2) 520px,#FFF8E6 100%);overflow-x:hidden}
 .ko{word-break:keep-all}
-main{max-width:640px;margin:0 auto;padding:28px 20px 56px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:800;letter-spacing:.02em;color:var(--fg);text-decoration:none}
-.sw{display:flex;gap:6px}
-.sw button{background:none;border:1px solid var(--line);color:var(--sub);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
-.sw button[aria-pressed=true]{border-color:var(--lime);color:var(--fg)}
-h1{font-size:26px;line-height:1.35;margin:28px 0 8px}
-h2{font-size:18px;margin:28px 0 6px}
-.sub{color:var(--sub)}
-ul{padding-left:20px}
-.card{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
-.card b{display:block}
-.ca{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--sub);word-break:break-all;margin:4px 0 12px}
-.btn{display:block;text-align:center;background:var(--lime);color:#0d1a05;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 16px}
-.btn:focus-visible,.sw button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.note{border-left:3px solid var(--lime);padding:2px 0 2px 12px}
-footer{margin-top:36px;color:var(--sub);font-size:14px}
-footer a{color:var(--fg)}
+:lang(ko) h1,:lang(ko) h2,:lang(ko) .disp,:lang(ko) .lede{font-family:"Jua",var(--round);font-weight:400}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+.bunting{position:absolute;left:0;right:0;top:0;height:64px;pointer-events:none;overflow:hidden;z-index:1}
+.bunting svg{width:100%;height:64px;display:block}
+.flags{transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:50px 0 6px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;font-size:17px}
+.brand svg{width:26px;height:26px}
+.sw{display:flex;background:#fff8;border:2px solid var(--ink);border-radius:999px;padding:3px}
+.sw button{background:none;border:0;color:var(--ink);border-radius:999px;padding:5px 12px;font:800 14px var(--round);cursor:pointer;min-height:36px}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--sky2)}
+
+.hero{position:relative;padding:14px 0 0}
+.title{display:flex;align-items:center;gap:16px;margin:6px 0 4px}
+.mascot{width:84px;height:84px;flex:none;filter:drop-shadow(0 6px 0 #E8C77A);overflow:visible}
+.mascot rect{transform-box:fill-box;transform-origin:50% 50%}
+h1{margin:0;line-height:1.05}
+.big{display:block;font-size:clamp(56px,15vw,92px);font-weight:800;letter-spacing:.01em;color:var(--ink);text-shadow:4px 4px 0 var(--mint)}
+.lede{font-size:clamp(17px,4.4vw,21px);font-weight:800;margin:8px 0 2px;max-width:30em}
+.lede2{color:var(--ink2);margin:0 0 18px;max-width:34em}
+.cta{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;background:var(--mint);color:#123B24;font-weight:800;font-size:17px;text-decoration:none;
+  border:3px solid var(--ink);border-radius:999px;padding:12px 22px 12px 14px;box-shadow:0 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.cta .pill{width:26px;height:26px;flex:none}
+.cta .arr{width:18px;height:18px;flex:none}
+.cta:focus-visible,.sw button:focus-visible,.copy:focus-visible,.g a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.art{position:relative;margin:26px 0 0;border:3px solid var(--ink);border-radius:26px;overflow:hidden;background:var(--peach);box-shadow:0 8px 0 #E8C77A;aspect-ratio:3/2}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+.hero .art{animation:bob 7s ease-in-out infinite}
+
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:13px;border-radius:3px;opacity:.8;animation:fall linear infinite}
+
+section{position:relative;z-index:1}
+h2{font-size:clamp(23px,6vw,29px);line-height:1.3;margin:0 0 10px;font-weight:800}
+.blk{margin:56px 0 0}
+
+.games{margin:52px 0 0}
+.games h2{margin-bottom:14px}
+.belt{overflow:hidden;margin:0 -20px;padding:6px 0 14px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:16px;width:max-content;padding:0 8px;animation:belt 55s linear infinite}
+.belt:hover .track{animation-play-state:paused}
+.g a{display:block;width:210px;text-decoration:none;background:var(--card);border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 5px 0 var(--ink);transition:transform .2s}
+.g:nth-child(odd) a{transform:rotate(-1.5deg)}.g:nth-child(even) a{transform:rotate(1.5deg)}
+.g a:hover{transform:rotate(0) translateY(-4px)}
+.g img{display:block;width:100%;height:auto;aspect-ratio:480/252;object-fit:cover;background:var(--peach)}
+.g span{display:block;padding:7px 10px 9px;font-weight:800;font-size:14px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.story{display:grid;grid-template-columns:1fr;gap:18px}
+.bubble{position:relative;background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 #E8C77A}
+.bubble p{margin:0}
+.hearts{position:absolute;right:16px;top:-30px;width:58px;height:40px}
+.hearts path{animation:rise 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.hearts path:nth-child(2){animation-delay:1s}.hearts path:nth-child(3){animation-delay:2s}
+
+.open{background:linear-gradient(180deg,#E8FAEF,#D6F4E2);border:3px solid var(--ink);border-radius:24px;padding:20px;box-shadow:0 6px 0 var(--mintd)}
+.open p{margin:0}
+.flow{list-style:none;margin:16px 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:800;font-size:13px;line-height:1.35;gap:8px}
+.flow .ic{width:64px;height:64px;border-radius:20px;border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 var(--ink);position:relative;z-index:1}
+.flow li:nth-child(1) .ic{background:#FFF}.flow li:nth-child(2) .ic{background:var(--mint)}.flow li:nth-child(3) .ic{background:var(--peach)}.flow li:nth-child(4) .ic{background:var(--sky)}
+.flow .ic svg{width:34px;height:34px}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:30px;left:calc(50% + 36px);width:calc(100% - 64px);height:4px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);animation:dash .8s linear infinite}
+
+.notes{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.notes li{display:flex;gap:12px;align-items:flex-start;background:#FFF4E8;border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.notes svg{width:28px;height:28px;flex:none;margin-top:1px}
+
+.tok{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;background:var(--card);border:3px solid var(--ink);border-radius:26px;padding:20px;box-shadow:0 8px 0 var(--ink);position:relative;overflow:hidden}
+.tok::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 22px,#FFF0C8 22px 24px);opacity:.6;pointer-events:none}
+.tok>*{position:relative}
+.tok .mascot{width:72px;height:72px;animation:bob 4s ease-in-out infinite}
+.tok b{font-size:32px;line-height:1}
+.tok small{display:block;color:var(--ink2);font-size:13px;margin-top:4px}
+.ca{grid-column:1/-1;display:flex;align-items:center;gap:8px;background:#FFF8E0;border:2px dashed #E0C080;border-radius:14px;padding:8px 8px 8px 12px}
+.ca code{flex:1;min-width:0;font:13px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;color:var(--ink2)}
+.copy{flex:none;display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 12px;font:800 13px var(--round);color:var(--ink);cursor:pointer;min-height:40px}
+.copy svg{width:16px;height:16px}
+.tok .cta{grid-column:1/-1;justify-content:center}
+
+.together{display:grid;gap:18px}
+.together .art{margin:0}
+
+footer{position:relative;z-index:1;margin:56px 0 0;padding:26px 0 44px;text-align:center;color:var(--ink2);font-size:14px}
+footer a{font-weight:800;color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
 [hidden]{display:none!important}
+
+@media (min-width:760px){
+  .story{grid-template-columns:1fr 1fr}
+  .together{grid-template-columns:1.1fr 1fr;align-items:center}
+}
+@media (max-width:420px){
+  .flow .ic{width:54px;height:54px;border-radius:17px}.flow .ic svg{width:28px;height:28px}
+  .flow li:not(:last-child)::after{top:25px;left:calc(50% + 31px);width:calc(100% - 54px)}
+  .flow li{font-size:12px}
+}
+
+@keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes belt{to{transform:translateX(-50%)}}
+@keyframes rise{0%{transform:translateY(8px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-14px) scale(1);opacity:0}}
+@keyframes dash{to{background-position:12px 0}}
+@keyframes pop{0%{transform:scale(0) rotate(-25deg);opacity:0}70%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.eye{animation:blink 4.5s 2s infinite}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .confetti{display:none}
+}
 </style>
 </head>
 <body>
-<main>
+<div class="confetti" aria-hidden="true"></div>
+<div class="bunting" aria-hidden="true"><svg viewBox="0 0 1200 64" preserveAspectRatio="none"><g class="flags"><path d="M0 8 Q300 40 600 10 T1200 12" fill="none" stroke="#3A2618" stroke-width="2"/><g id="fl"></g></g></svg></div>
+
+<div class="wrap">
 <header>
-  <a class="brand" href="https://tom3games.com/en/">tom3games</a>
+  <a class="brand" href="https://tom3games.com/en/" data-home>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h-2v3a3 3 0 0 1-6 0V6H7z" fill="#FF7E5F" stroke="#3A2618" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 21h6M12 12v9" stroke="#3A2618" stroke-width="1.8" stroke-linecap="round"/></svg>
+    tom3games
+  </a>
   <div class="sw" role="group" aria-label="Language">
     <button type="button" data-l="en" aria-pressed="true">EN</button>
     <button type="button" data-l="ko" aria-pressed="false">한국어</button>
   </div>
 </header>
 
-<section data-lang="en">
-  <h1>TOM3, a token from the tom3games community</h1>
-  <p class="sub">Hi, I'm Tomo. I make small, silly browser games in Japan, all on my own. Every game is free to play at tom3games.com.</p>
-
-  <h2>Where TOM3 came from</h2>
-  <p>TOM3 was started on Pump.fun by people in the community who wanted to support my games, and they are the ones looking after it. I'm really grateful for that.</p>
-
-  <div class="note">
-  <h2>Being open with you</h2>
-  <p>When TOM3 is traded, Pump.fun sends a creator fee to an account linked to tom3games. I want to be upfront about that. It helps me keep making games.</p>
+<section class="hero">
+  <div class="title">
+    <svg class="mascot" id="m1" viewBox="0 0 7 7" role="img" aria-label="TOM3">
+      <g class="bd">
+        <rect x="2" y="1" width="3" height="1" fill="#9DDBB2"/>
+        <rect x="1" y="2" width="5" height="1" fill="#9DDBB2"/>
+        <rect x="2" y="3" width="3" height="1" fill="#9DDBB2"/>
+        <rect x="3" y="4" width="1" height="1" fill="#9DDBB2"/>
+        <rect x="2" y="5" width="3" height="1" fill="#9DDBB2"/>
+      </g>
+      <rect class="eye" x="2.6" y="1.3" width=".42" height=".46" rx=".21" fill="#3A2618"/>
+      <rect class="eye" x="3.98" y="1.3" width=".42" height=".46" rx=".21" fill="#3A2618"/>
+      <rect class="ck" x="1.35" y="2.3" width=".5" height=".3" rx=".15" fill="#FF9C86"/>
+      <rect class="ck" x="5.15" y="2.3" width=".5" height=".3" rx=".15" fill="#FF9C86"/>
+    </svg>
+    <h1><span class="big disp">TOM3</span></h1>
   </div>
-
-  <h2>A few gentle notes</h2>
-  <ul>
-    <li>This page is a thank-you, not investment advice.</li>
-    <li>Token prices can drop a lot, even to zero.</li>
-    <li>Pump.fun is for ages 18 and up and isn't available everywhere, so please check the rules where you live.</li>
-    <li>The games stay free and never need crypto.</li>
-  </ul>
-
-  <div class="card">
-    <b>TOM3</b>
-    <div class="ca">723PWCzsu9yYy6Ntk7PVE8v7eHBMF8nR4nBAYx1upump</div>
-    <a class="btn" href="https://pump.fun/coin/723PWCzsu9yYy6Ntk7PVE8v7eHBMF8nR4nBAYx1upump" rel="sponsored noopener noreferrer" target="_blank">Open TOM3 on Pump.fun ↗</a>
+  <div data-lang="en">
+    <p class="lede">A token from the tom3games community</p>
+    <p class="lede2">Started on Pump.fun by people who wanted to cheer on my silly little games.</p>
   </div>
-  <div class="note"><h2>Growing together</h2><p>It means a lot that a community formed around these small games. I want to grow tom3games over the long run, one game at a time. Thank you for being here this early. I'll keep making good games.</p></div>
+  <div data-lang="ko" class="ko" hidden>
+    <p class="lede">tom3games 커뮤니티에서 태어난 토큰</p>
+    <p class="lede2">제 엉뚱한 작은 게임들을 응원하고 싶었던 분들이 Pump.fun에서 시작했어요.</p>
+  </div>
+  <a class="cta" href="https://pump.fun/coin/723PWCzsu9yYy6Ntk7PVE8v7eHBMF8nR4nBAYx1upump" rel="sponsored noopener noreferrer" target="_blank">
+    <svg class="pill" viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate(-45 10 10)"><rect x="2.5" y="6.5" width="15" height="7" rx="3.5" fill="#fff" stroke="#3A2618" stroke-width="1.4"/><path d="M10 6.5h4a3.5 3.5 0 0 1 0 7h-4z" fill="#3FBF74" stroke="#3A2618" stroke-width="1.4"/></g></svg>
+    <span data-lang="en">Open TOM3 on Pump.fun</span><span data-lang="ko" hidden>Pump.fun에서 TOM3 보기</span>
+    <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <div class="art">
+    <img src="img/hero-960.webp" srcset="img/hero-960.webp 960w, img/hero-1536.webp 1536w" sizes="(max-width:760px) 100vw, 720px" width="1536" height="1024" alt="" fetchpriority="high">
+  </div>
 </section>
 
-<section data-lang="ko" class="ko" hidden>
-  <h1>TOM3, tom3games 커뮤니티에서 태어난 토큰</h1>
-  <p class="sub">안녕하세요, 토모예요. 일본에서 혼자 작고 엉뚱한 브라우저 게임을 만들고 있어요. 모든 게임은 tom3games.com에서 무료로 할 수 있어요.</p>
-
-  <h2>TOM3가 생겨난 이야기</h2>
-  <p>TOM3는 제 게임을 응원해 주고 싶었던 커뮤니티 분들이 Pump.fun에서 시작했고, 지금도 그분들이 꾸려 가고 있어요. 정말 감사한 일이에요.</p>
-
-  <div class="note">
-  <h2>솔직하게 알려 드려요</h2>
-  <p>TOM3가 거래되면 Pump.fun이 tom3games와 연결된 계정에 크리에이터 수수료를 보내요. 이 점은 숨기지 않고 말씀드리고 싶어요. 덕분에 게임을 계속 만들 수 있어요.</p>
-  </div>
-
-  <h2>가볍게 읽어 주세요</h2>
-  <ul>
-    <li>이 페이지는 감사의 마음을 담은 소개이고, 투자 조언이 아니에요.</li>
-    <li>토큰 가격은 크게 떨어질 수 있고, 0이 될 수도 있어요.</li>
-    <li>Pump.fun은 18세 이상만 이용할 수 있고 이용할 수 없는 나라도 있으니, 사는 곳의 규칙을 확인해 주세요.</li>
-    <li>게임은 앞으로도 무료이고 암호화폐가 필요 없어요.</li>
-  </ul>
-
-  <div class="card">
-    <b>TOM3</b>
-    <div class="ca">723PWCzsu9yYy6Ntk7PVE8v7eHBMF8nR4nBAYx1upump</div>
-    <a class="btn" href="https://pump.fun/coin/723PWCzsu9yYy6Ntk7PVE8v7eHBMF8nR4nBAYx1upump" rel="sponsored noopener noreferrer" target="_blank">Pump.fun에서 TOM3 보기 ↗</a>
-  </div>
-  <div class="note"><h2>함께 키워 가요</h2><p>작은 게임들 곁에 커뮤니티가 생겼다는 게 정말 기뻐요. tom3games를 오래오래, 한 작품씩 키워 가고 싶어요. 이렇게 일찍부터 함께해 주셔서 고마워요. 앞으로도 좋은 게임을 계속 만들어 갈게요.</p></div>
+<section class="games rv">
+  <h2 data-lang="en">The games it cheers for</h2>
+  <h2 data-lang="ko" hidden>TOM3가 응원하는 게임들</h2>
+  <div class="belt"><div class="track" id="track"></div></div>
 </section>
 
-<footer>
-  <a href="https://tom3games.com/en/" data-home>tom3games.com</a>
-</footer>
-</main>
+<section class="blk story rv">
+  <div class="bubble">
+    <svg class="hearts" viewBox="0 0 58 40" aria-hidden="true"><path d="M10 30c-6-4-8-8-5-11 2-2 5-1 5 1 0-2 3-3 5-1 3 3 1 7-5 11z" fill="#FF7E5F"/><path d="M30 26c-5-3-7-7-4-9 2-2 4-1 4 1 0-2 3-3 4-1 3 2 1 6-4 9z" fill="#3FBF74"/><path d="M48 30c-4-3-6-6-3-8 1-1 3-1 3 1 0-2 2-2 3-1 3 2 1 5-3 8z" fill="#FFB020"/></svg>
+    <div data-lang="en"><h2>Hi, I'm Tomo</h2><p>I make small, silly browser games in Japan, all on my own. Every game is free to play at tom3games.com.</p></div>
+    <div data-lang="ko" class="ko" hidden><h2>안녕하세요, 토모예요</h2><p>일본에서 혼자 작고 엉뚱한 브라우저 게임을 만들고 있어요. 모든 게임은 tom3games.com에서 무료로 할 수 있어요.</p></div>
+  </div>
+  <div class="bubble">
+    <div data-lang="en"><h2>Where TOM3 came from</h2><p>TOM3 was started on Pump.fun by people in the community who wanted to support my games, and they are the ones looking after it. I'm really grateful for that.</p></div>
+    <div data-lang="ko" class="ko" hidden><h2>TOM3가 생겨난 이야기</h2><p>TOM3는 제 게임을 응원해 주고 싶었던 커뮤니티 분들이 Pump.fun에서 시작했고, 지금도 그분들이 꾸려 가고 있어요. 정말 감사한 일이에요.</p></div>
+  </div>
+</section>
+
+<section class="blk rv">
+  <div class="open">
+    <h2 data-lang="en">Being open with you</h2>
+    <h2 data-lang="ko" hidden>솔직하게 알려 드려요</h2>
+    <ol class="flow">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2618" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span data-lang="en">Someone trades TOM3</span><span data-lang="ko" hidden>누군가 TOM3를 거래</span></li>
+      <li><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate(-45 10 10)"><rect x="2.5" y="6.5" width="15" height="7" rx="3.5" fill="#fff" stroke="#3A2618" stroke-width="1.4"/><path d="M10 6.5h4a3.5 3.5 0 0 1 0 7h-4z" fill="#3FBF74" stroke="#3A2618" stroke-width="1.4"/></g></svg></span><span data-lang="en">Pump.fun sends a creator fee</span><span data-lang="ko" hidden>Pump.fun이 크리에이터 수수료를 보내요</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h-2v3a3 3 0 0 1-6 0V6H7z" fill="#FF7E5F" stroke="#3A2618" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21h6M12 12v9" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/></svg></span><span data-lang="en">to an account linked to tom3games</span><span data-lang="ko" hidden>tom3games와 연결된 계정으로</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2618" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5" fill="#fff"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".9" fill="#3A2618"/><circle cx="17.5" cy="13.5" r=".9" fill="#3A2618"/></svg></span><span data-lang="en">and helps me make more games</span><span data-lang="ko" hidden>게임을 더 만들 수 있어요</span></li>
+    </ol>
+    <p data-lang="en">When TOM3 is traded, Pump.fun sends a creator fee to an account linked to tom3games. I want to be upfront about that. It helps me keep making games.</p>
+    <p data-lang="ko" class="ko" hidden>TOM3가 거래되면 Pump.fun이 tom3games와 연결된 계정에 크리에이터 수수료를 보내요. 이 점은 숨기지 않고 말씀드리고 싶어요. 덕분에 게임을 계속 만들 수 있어요.</p>
+  </div>
+</section>
+
+<section class="blk rv">
+  <h2 data-lang="en">A few gentle notes</h2>
+  <h2 data-lang="ko" hidden>가볍게 읽어 주세요</h2>
+  <ul class="notes">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span data-lang="en">This page is a thank-you, not investment advice.</span><span data-lang="ko" hidden>이 페이지는 감사의 마음을 담은 소개이고, 투자 조언이 아니에요.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6 6 4-4 8 9M21 11v6h-6"/></svg><span data-lang="en">Token prices can drop a lot, even to zero.</span><span data-lang="ko" hidden>토큰 가격은 크게 떨어질 수 있고, 0이 될 수도 있어요.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span data-lang="en">Pump.fun is for ages 18 and up and isn't available everywhere, so please check the rules where you live.</span><span data-lang="ko" hidden>Pump.fun은 18세 이상만 이용할 수 있고 이용할 수 없는 나라도 있으니, 사는 곳의 규칙을 확인해 주세요.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.5" r=".6"/></svg><span data-lang="en">The games stay free and never need crypto.</span><span data-lang="ko" hidden>게임은 앞으로도 무료이고 암호화폐가 필요 없어요.</span></li>
+  </ul>
+</section>
+
+<section class="blk rv">
+  <div class="tok">
+    <svg class="mascot" viewBox="0 0 7 7" aria-hidden="true"><rect x="2" y="1" width="3" height="1" fill="#9DDBB2"/><rect x="1" y="2" width="5" height="1" fill="#9DDBB2"/><rect x="2" y="3" width="3" height="1" fill="#9DDBB2"/><rect x="3" y="4" width="1" height="1" fill="#9DDBB2"/><rect x="2" y="5" width="3" height="1" fill="#9DDBB2"/><rect class="eye" x="2.6" y="1.3" width=".42" height=".46" rx=".21" fill="#3A2618"/><rect class="eye" x="3.98" y="1.3" width=".42" height=".46" rx=".21" fill="#3A2618"/></svg>
+    <div><b class="disp">TOM3</b><small>Pump.fun · Solana</small></div>
+    <div class="ca"><code id="ca">723PWCzsu9yYy6Ntk7PVE8v7eHBMF8nR4nBAYx1upump</code><button class="copy" type="button" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span data-lang="en">Copy</span><span data-lang="ko" hidden>복사</span></button></div>
+    <a class="cta" href="https://pump.fun/coin/723PWCzsu9yYy6Ntk7PVE8v7eHBMF8nR4nBAYx1upump" rel="sponsored noopener noreferrer" target="_blank">
+      <svg class="pill" viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate(-45 10 10)"><rect x="2.5" y="6.5" width="15" height="7" rx="3.5" fill="#fff" stroke="#3A2618" stroke-width="1.4"/><path d="M10 6.5h4a3.5 3.5 0 0 1 0 7h-4z" fill="#3FBF74" stroke="#3A2618" stroke-width="1.4"/></g></svg>
+      <span data-lang="en">Open on Pump.fun</span><span data-lang="ko" hidden>Pump.fun에서 보기</span>
+      <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<section class="blk together rv">
+  <div class="art"><img src="img/together-960.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></div>
+  <div>
+    <div data-lang="en"><h2>Growing together</h2><p>It means a lot that a community formed around these small games. I want to grow tom3games over the long run, one game at a time. Thank you for being here this early. I'll keep making good games.</p></div>
+    <div data-lang="ko" class="ko" hidden><h2>함께 키워 가요</h2><p>작은 게임들 곁에 커뮤니티가 생겼다는 게 정말 기뻐요. tom3games를 오래오래, 한 작품씩 키워 가고 싶어요. 이렇게 일찍부터 함께해 주셔서 고마워요. 앞으로도 좋은 게임을 계속 만들어 갈게요.</p></div>
+  </div>
+</section>
+
+<footer><a href="https://tom3games.com/en/" data-home>tom3games.com</a></footer>
+</div>
+
 <script>
 (function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cols=['#FF7E5F','#8FE0AE','#FFC24B','#7CC8F2','#FFB4A0'];
+  // 旗（線 M0 8 Q300 40 600 10 T1200 12 の上に並べる）
+  function yAt(x){var t,a,b,c;if(x<=600){t=x/600;a=8;b=40;c=10}else{t=(x-600)/600;a=10;b=-20;c=12}return (1-t)*(1-t)*a+2*(1-t)*t*b+t*t*c}
+  var h='';for(var i=0;i<24;i++){var x=i*50+18,y=yAt(x+6.5);h+='<path d="M'+x+' '+(y-1)+'l13 0l-6.5 17z" fill="'+cols[i%5]+'" stroke="#3A2618" stroke-width="1.2" stroke-linejoin="round"/>'}
+  document.getElementById('fl').innerHTML=h;
+  // 紙吹雪
+  if(!reduce){var s='';for(var k=0;k<18;k++){s+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+cols[k%5]+';animation-duration:'+(10+Math.random()*9).toFixed(1)+'s;animation-delay:-'+(Math.random()*19).toFixed(1)+'s"></i>'}document.querySelector('.confetti').innerHTML=s}
+  // TOM3 の子が下から組み上がる
+  if(!reduce){var r=document.querySelectorAll('#m1 .bd rect'),n=r.length;for(var j=0;j<n;j++)r[j].style.animation='pop .5s cubic-bezier(.34,1.56,.64,1) '+((n-1-j)*.13+.15).toFixed(2)+'s both';
+    document.querySelectorAll('#m1 .ck').forEach(function(e,ix){e.style.animation='pop .4s ease-out '+(.95+ix*.08)+'s both'})}
+  // ゲームの帯（横丁の本当のゲーム画面）
+  var G=[['age-check','Age Check','나이 확인'],['clay-pet','CLAY PET','CLAY PET'],['nara-deer-jam','Deer Traffic Jam','사슴으로 교통정리'],['rush-hour-train','Rush Hour Train','만원 전철에 올라타라'],['date-phone','Caught on Your Phone','소개팅 중에 폰 보다 들키면'],['seat-hunter','Seat Hunter','좌석 헌터'],['honeytrap-konkatsu','Spot the Scammer','허니트랩을 간파하라!'],['urinal-king','URINAL KING','URINAL KING'],['kidoku-night','Left on Read','읽씹의 밤'],['matchapp-sagi','Real or Edited?','매칭 앱에서 진짜를 찾아라']];
+  var tr=document.getElementById('track');
+  function belt(l){var o='';for(var rr=0;rr<2;rr++)for(var i=0;i<G.length;i++){var g=G[i];o+='<div class="g"'+(rr?' aria-hidden="true"':'')+'><a href="https://tom3games.com/'+l+'/games/'+g[0]+'/" target="_blank" rel="noopener"'+(rr?' tabindex="-1"':'')+'><img src="https://tom3games.com/img/g/'+g[0]+'-480.webp" width="480" height="252" alt="" loading="lazy" decoding="async"><span>'+(l==='ko'?g[2]:g[1])+'</span></a></div>'}tr.innerHTML=o}
+  // 言語
   var q=new URLSearchParams(location.search).get('lang');
   var l=q==='ko'||q==='en'?q:((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en');
   function set(x){
     document.documentElement.lang=x;
-    document.querySelectorAll('[data-lang]').forEach(function(s){s.hidden=s.getAttribute('data-lang')!==x});
+    document.querySelectorAll('[data-lang]').forEach(function(e){e.hidden=e.getAttribute('data-lang')!==x});
     document.querySelectorAll('.sw button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===x)});
-    document.querySelectorAll('[data-home],.brand').forEach(function(a){a.href='https://tom3games.com/'+x+'/'});
+    document.querySelectorAll('[data-home]').forEach(function(a){a.href='https://tom3games.com/'+x+'/'});
+    belt(x);
   }
   document.querySelectorAll('.sw button').forEach(function(b){b.onclick=function(){set(b.getAttribute('data-l'))}});
   set(l);
+  // アドレスを写す
+  var cp=document.getElementById('copy');
+  cp.onclick=function(){var t=document.getElementById('ca').textContent,sp=cp.querySelectorAll('span');
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){sp[0].textContent='Copied';sp[1].textContent='복사됨';setTimeout(function(){sp[0].textContent='Copy';sp[1].textContent='복사'},1600)})
+    .catch(function(){var rg=document.createRange();rg.selectNodeContents(document.getElementById('ca'));var se=getSelection();se.removeAllRanges();se.addRange(rg)})};
+  // 画面に入ったら出す
+  var rv=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
 })();
 </script>
 </body>
