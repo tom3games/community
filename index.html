@@ -6,11 +6,19 @@
 <title>TOM3, a token from the tom3games community</title>
 <meta name="description" content="TOM3 was started on Pump.fun by people in the community who wanted to support tom3games.">
 <meta name="robots" content="noindex">
+<link rel="alternate" hreflang="en" href="https://tom3games.github.io/community/?lang=en">
+<link rel="alternate" hreflang="ko" href="https://tom3games.github.io/community/?lang=ko">
+<link rel="alternate" hreflang="pt" href="https://tom3games.github.io/community/?lang=pt">
+<link rel="alternate" hreflang="de" href="https://tom3games.github.io/community/?lang=de">
+<link rel="alternate" hreflang="id" href="https://tom3games.github.io/community/?lang=id">
+<link rel="alternate" hreflang="fr" href="https://tom3games.github.io/community/?lang=fr">
+<link rel="alternate" hreflang="x-default" href="https://tom3games.github.io/community/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TOM3, a token from the tom3games community">
 <meta property="og:description" content="Started on Pump.fun by people who wanted to support tom3games.">
 <meta property="og:url" content="https://tom3games.github.io/community/">
 <meta property="og:image" content="https://tom3games.github.io/community/og.png?v=2">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFE9A8">
 <link rel="icon" href="https://tom3games.com/favicon.ico">
@@ -28,6 +36,9 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--ink);font:16px/1.75 var(--round);font-weight:500;
   background:radial-gradient(1200px 600px at 80% -10%,#FFF8E2 0,transparent 60%),linear-gradient(180deg,var(--sky) 0,var(--sky2) 520px,#FFF8E6 100%);overflow-x:hidden}
 .ko,[data-lang="ko"]{word-break:keep-all}
+:lang(pt),:lang(de),:lang(id),:lang(fr){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.flow li,.notes li span,.lede2{overflow-wrap:anywhere}
+.flow li,.flow li *,.g span{hyphens:manual;-webkit-hyphens:manual}
 p,li{text-wrap:pretty}
 .nw{white-space:nowrap}
 h1,h2,.lede{text-wrap:balance}
@@ -42,9 +53,16 @@ a{color:inherit}
 header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:50px 0 6px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;font-size:17px}
 .brand svg{width:26px;height:26px}
-.sw{display:flex;background:#fff8;border:2px solid var(--ink);border-radius:999px;padding:3px}
-.sw button{background:none;border:0;color:var(--ink);border-radius:999px;padding:5px 12px;font:800 14px var(--round);cursor:pointer;min-height:36px}
-.sw button[aria-pressed=true]{background:var(--ink);color:var(--sky2)}
+.sw{position:relative}
+.sw>button{display:inline-flex;align-items:center;gap:6px;background:#fff8;border:2px solid var(--ink);border-radius:999px;padding:4px 12px 4px 10px;color:var(--ink);font:800 14px var(--round);cursor:pointer;min-height:40px}
+.sw>button svg{width:20px;height:20px;flex:none}
+.sw>button .car{width:12px;height:12px;transition:transform .15s}
+.sw>button[aria-expanded=true] .car{transform:rotate(180deg)}
+.sw ul{position:absolute;right:0;top:calc(100% + 8px);z-index:5;list-style:none;margin:0;padding:6px;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);min-width:170px}
+.sw li button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;border-radius:12px;padding:8px 12px;min-height:40px;color:var(--ink);font:800 15px var(--round);cursor:pointer;text-align:left}
+.sw li button b{font-size:12px;opacity:.6;width:22px;font-weight:800}
+.sw li button[aria-pressed=true]{background:var(--ink);color:var(--sky2)}
+.sw li button:focus-visible,.sw>button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 
 .hero{position:relative;padding:14px 0 0}
 .title{display:flex;align-items:center;gap:16px;margin:6px 0 4px}
@@ -60,7 +78,7 @@ h1{margin:0;line-height:1.05}
 .cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
 .cta .pill{width:26px;height:26px;flex:none}
 .cta .arr{width:18px;height:18px;flex:none}
-.cta:focus-visible,.sw button:focus-visible,.copy:focus-visible,.g a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.cta:focus-visible,.copy:focus-visible,.g a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .art{position:relative;margin:26px 0 0;border:3px solid var(--ink);border-radius:26px;overflow:hidden;background:var(--peach);box-shadow:0 8px 0 #E8C77A;aspect-ratio:3/2}
 .art img{display:block;width:100%;height:100%;object-fit:cover}
 .hero .art{animation:bob 7s ease-in-out infinite}
@@ -81,7 +99,7 @@ h2{font-size:clamp(23px,6vw,29px);line-height:1.3;margin:0 0 10px;font-weight:80
 .g:nth-child(odd) a{transform:rotate(-1.5deg)}.g:nth-child(even) a{transform:rotate(1.5deg)}
 .g a:hover{transform:rotate(0) translateY(-4px)}
 .g img{display:block;width:100%;height:auto;aspect-ratio:480/252;object-fit:cover;background:var(--peach)}
-.g span{display:block;padding:7px 10px 9px;font-weight:800;font-size:14px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g span{display:block;padding:7px 10px 9px;font-weight:800;font-size:14px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:calc(2.7em + 16px);hyphens:manual}
 
 .story{display:grid;grid-template-columns:1fr;gap:18px}
 .bubble{position:relative;background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 #E8C77A}
@@ -92,7 +110,7 @@ h2{font-size:clamp(23px,6vw,29px);line-height:1.3;margin:0 0 10px;font-weight:80
 
 .open{background:linear-gradient(180deg,#E8FAEF,#D6F4E2);border:3px solid var(--ink);border-radius:24px;padding:20px;box-shadow:0 6px 0 var(--mintd)}
 .open p{margin:0}
-.flow{list-style:none;margin:16px 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative}
+.flow{list-style:none;margin:16px 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative}
 .flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:800;font-size:13px;line-height:1.35;gap:8px}
 .flow .ic{width:64px;height:64px;border-radius:20px;border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 var(--ink);position:relative;z-index:1}
 .flow li:nth-child(1) .ic{background:#FFF}.flow li:nth-child(2) .ic{background:var(--mint)}.flow li:nth-child(3) .ic{background:var(--peach)}.flow li:nth-child(4) .ic{background:var(--sky)}
@@ -164,9 +182,9 @@ footer a{font-weight:800;color:var(--ink)}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h-2v3a3 3 0 0 1-6 0V6H7z" fill="#FF7E5F" stroke="#3A2618" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 21h6M12 12v9" stroke="#3A2618" stroke-width="1.8" stroke-linecap="round"/></svg>
     tom3games
   </a>
-  <div class="sw" role="group" aria-label="Language">
-    <button type="button" data-l="en" aria-pressed="true">EN</button>
-    <button type="button" data-l="ko" aria-pressed="false">한국어</button>
+  <div class="sw">
+    <button type="button" id="swb" aria-haspopup="true" aria-expanded="false" aria-controls="swl" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="swc">EN</span><svg class="car" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+    <ul id="swl" hidden><li><button type="button" data-l="en" aria-pressed="false"><b>EN</b>English</button></li><li><button type="button" data-l="ko" aria-pressed="false"><b>KO</b>한국어</button></li><li><button type="button" data-l="pt" aria-pressed="false"><b>PT</b>Português</button></li><li><button type="button" data-l="de" aria-pressed="false"><b>DE</b>Deutsch</button></li><li><button type="button" data-l="id" aria-pressed="false"><b>ID</b>Indonesia</button></li><li><button type="button" data-l="fr" aria-pressed="false"><b>FR</b>Français</button></li></ul>
   </div>
 </header>
 
@@ -194,10 +212,14 @@ footer a{font-weight:800;color:var(--ink)}
   <div data-lang="ko" class="ko" hidden>
     <p class="lede">tom3games 커뮤니티에서 태어난 토큰</p>
     <p class="lede2">제 엉뚱한 작은 게임들을 응원하고 싶었던 분들이 <span class="nw">Pump.fun</span>에서 시작했어요.</p>
-  </div>
+  </div><div data-lang="pt" hidden><p class="lede">Um token da comunidade tom3games</p>
+    <p class="lede2">Criado no <span class="nw">Pump.fun</span> por pessoas que quiseram torcer pelos meus joguinhos bobos.</p></div><div data-lang="de" hidden><p class="lede">Ein Token aus der tom3games-Community</p>
+    <p class="lede2">Von Leuten auf <span class="nw">Pump.fun</span> gestartet, die meine kleinen, albernen Spiele unterstützen wollten.</p></div><div data-lang="id" hidden><p class="lede">Token dari komunitas tom3games</p>
+    <p class="lede2">Dibuat di <span class="nw">Pump.fun</span> oleh orang-orang yang ingin menyemangati game-game kecil saya yang konyol.</p></div><div data-lang="fr" hidden><p class="lede">Un token né de la communauté tom3games</p>
+    <p class="lede2">Lancé sur <span class="nw">Pump.fun</span> par des personnes qui voulaient encourager mes petits jeux un peu loufoques.</p></div>
   <a class="cta" href="https://pump.fun/coin/723PWCzsu9yYy6Ntk7PVE8v7eHBMF8nR4nBAYx1upump" rel="sponsored noopener noreferrer" target="_blank">
     <svg class="pill" viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate(-45 10 10)"><rect x="2.5" y="6.5" width="15" height="7" rx="3.5" fill="#fff" stroke="#3A2618" stroke-width="1.4"/><path d="M10 6.5h4a3.5 3.5 0 0 1 0 7h-4z" fill="#3FBF74" stroke="#3A2618" stroke-width="1.4"/></g></svg>
-    <span data-lang="en">Open TOM3 on <span class="nw">Pump.fun</span></span><span data-lang="ko" hidden><span class="nw">Pump.fun</span>에서 TOM3 보기</span>
+    <span data-lang="en">Open TOM3 on <span class="nw">Pump.fun</span></span><span data-lang="ko" hidden><span class="nw">Pump.fun</span>에서 TOM3 보기</span><span data-lang="pt" hidden>Abrir TOM3 no <span class="nw">Pump.fun</span></span><span data-lang="de" hidden>TOM3 auf <span class="nw">Pump.fun</span> öffnen</span><span data-lang="id" hidden>Buka TOM3 di <span class="nw">Pump.fun</span></span><span data-lang="fr" hidden>Ouvrir TOM3 sur <span class="nw">Pump.fun</span></span>
     <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
   <div class="art">
@@ -207,7 +229,7 @@ footer a{font-weight:800;color:var(--ink)}
 
 <section class="games rv">
   <h2 data-lang="en">The games it cheers for</h2>
-  <h2 data-lang="ko" hidden>TOM3가 응원하는 게임들</h2>
+  <h2 data-lang="ko" hidden>TOM3가 응원하는 게임들</h2><h2 data-lang="pt" hidden>Os jogos que ele apoia</h2><h2 data-lang="de" hidden>Die Spiele, die er unterstützt</h2><h2 data-lang="id" hidden>Game yang didukung TOM3</h2><h2 data-lang="fr" hidden>Les jeux qu'il soutient</h2>
   <div class="belt"><div class="track" id="track"></div></div>
 </section>
 
@@ -215,37 +237,37 @@ footer a{font-weight:800;color:var(--ink)}
   <div class="bubble">
     <svg class="hearts" viewBox="0 0 58 40" aria-hidden="true"><path d="M10 30c-6-4-8-8-5-11 2-2 5-1 5 1 0-2 3-3 5-1 3 3 1 7-5 11z" fill="#FF7E5F"/><path d="M30 26c-5-3-7-7-4-9 2-2 4-1 4 1 0-2 3-3 4-1 3 2 1 6-4 9z" fill="#3FBF74"/><path d="M48 30c-4-3-6-6-3-8 1-1 3-1 3 1 0-2 2-2 3-1 3 2 1 5-3 8z" fill="#FFB020"/></svg>
     <div data-lang="en"><h2>Hi, I'm Tomo</h2><p>I make small, silly browser games in Japan, all on my own.<br>Every game is free to play at <span class="nw">tom3games.com</span>.</p></div>
-    <div data-lang="ko" class="ko" hidden><h2>안녕하세요, 토모예요</h2><p>일본에서 혼자 작고 엉뚱한 브라우저 게임을 만들고 있어요.<br>모든 게임은 <span class="nw">tom3games.com</span>에서 무료로 할 수 있어요.</p></div>
+    <div data-lang="ko" class="ko" hidden><h2>안녕하세요, 토모예요</h2><p>일본에서 혼자 작고 엉뚱한 브라우저 게임을 만들고 있어요.<br>모든 게임은 <span class="nw">tom3games.com</span>에서 무료로 할 수 있어요.</p></div><div data-lang="pt" hidden><h2>Oi, eu sou o Tomo</h2><p>Faço joguinhos de navegador, pequenos e bobos, aqui no Japão, tudo sozinho.<br>Todos os jogos são gratuitos em <span class="nw">tom3games.com</span>.</p></div><div data-lang="de" hidden><h2>Hallo, ich bin Tomo</h2><p>Ich mache in Japan kleine, alberne Browserspiele, ganz allein.<br>Alle Spiele sind auf <span class="nw">tom3games.com</span> kostenlos spielbar.</p></div><div data-lang="id" hidden><h2>Halo, saya Tomo</h2><p>Saya membuat game browser kecil yang konyol di Jepang, sendirian.<br>Semua game bisa dimainkan gratis di <span class="nw">tom3games.com</span>.</p></div><div data-lang="fr" hidden><h2>Salut, moi c'est Tomo</h2><p>Je crée de petits jeux de navigateur un peu fous au Japon, tout seul.<br>Tous les jeux sont gratuits sur <span class="nw">tom3games.com</span>.</p></div>
   </div>
   <div class="bubble">
     <div data-lang="en"><h2>Where TOM3 came from</h2><p>TOM3 was started on <span class="nw">Pump.fun</span> by people in the community who wanted to support my games, and they are the ones looking after it.<br>I'm really grateful for that.</p></div>
-    <div data-lang="ko" class="ko" hidden><h2>TOM3가 생겨난 이야기</h2><p>TOM3는 제 게임을 응원해 주고 싶었던 커뮤니티 분들이 <span class="nw">Pump.fun</span>에서 시작했고, 지금도 그분들이 꾸려 가고 있어요.<br>정말 감사한 일이에요.</p></div>
+    <div data-lang="ko" class="ko" hidden><h2>TOM3가 생겨난 이야기</h2><p>TOM3는 제 게임을 응원해 주고 싶었던 커뮤니티 분들이 <span class="nw">Pump.fun</span>에서 시작했고, 지금도 그분들이 꾸려 가고 있어요.<br>정말 감사한 일이에요.</p></div><div data-lang="pt" hidden><h2>De onde veio o TOM3</h2><p>O TOM3 foi criado no <span class="nw">Pump.fun</span> por pessoas da comunidade que quiseram apoiar meus jogos, e são elas que cuidam dele.<br>Sou muito grato por isso.</p></div><div data-lang="de" hidden><h2>Woher TOM3 kommt</h2><p>TOM3 wurde auf <span class="nw">Pump.fun</span> von Leuten aus der Community gestartet, die meine Spiele unterstützen wollten, und sie kümmern sich auch darum.<br>Dafür bin ich wirklich dankbar.</p></div><div data-lang="id" hidden><h2>Asal mula TOM3</h2><p>TOM3 dibuat di <span class="nw">Pump.fun</span> oleh orang-orang di komunitas yang ingin mendukung game saya, dan merekalah yang mengurusnya.<br>Saya benar-benar berterima kasih untuk itu.</p></div><div data-lang="fr" hidden><h2>D'où vient TOM3</h2><p>TOM3 a été lancé sur <span class="nw">Pump.fun</span> par des membres de la communauté qui voulaient soutenir mes jeux, et ce sont eux qui s'en occupent.<br>Je leur en suis vraiment reconnaissant.</p></div>
   </div>
 </section>
 
 <section class="blk rv">
   <div class="open">
     <h2 data-lang="en">Being open with you</h2>
-    <h2 data-lang="ko" hidden>솔직하게 알려 드려요</h2>
+    <h2 data-lang="ko" hidden>솔직하게 알려 드려요</h2><h2 data-lang="pt" hidden>Sendo transparente com você</h2><h2 data-lang="de" hidden>Ganz offen gesagt</h2><h2 data-lang="id" hidden>Terbuka kepada Anda</h2><h2 data-lang="fr" hidden>En toute transparence</h2>
     <ol class="flow">
-      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2618" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span data-lang="en">Someone trades TOM3</span><span data-lang="ko" hidden>누군가 TOM3를 거래</span></li>
-      <li><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate(-45 10 10)"><rect x="2.5" y="6.5" width="15" height="7" rx="3.5" fill="#fff" stroke="#3A2618" stroke-width="1.4"/><path d="M10 6.5h4a3.5 3.5 0 0 1 0 7h-4z" fill="#3FBF74" stroke="#3A2618" stroke-width="1.4"/></g></svg></span><span data-lang="en"><span class="nw">Pump.fun</span> sends a creator fee</span><span data-lang="ko" hidden><span class="nw">Pump.fun</span>이 크리에이터 수수료를 보내요</span></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h-2v3a3 3 0 0 1-6 0V6H7z" fill="#FF7E5F" stroke="#3A2618" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21h6M12 12v9" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/></svg></span><span data-lang="en">to an account linked to tom3games</span><span data-lang="ko" hidden>tom3games와 연결된 계정으로</span></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2618" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5" fill="#fff"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".9" fill="#3A2618"/><circle cx="17.5" cy="13.5" r=".9" fill="#3A2618"/></svg></span><span data-lang="en">and helps me make more games</span><span data-lang="ko" hidden>게임을 더 만들 수 있어요</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2618" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span data-lang="en">Someone trades TOM3</span><span data-lang="ko" hidden>누군가 TOM3를 거래</span><span data-lang="pt" hidden>Alguém negocia TOM3</span><span data-lang="de" hidden>Jemand handelt TOM3</span><span data-lang="id" hidden>Ada yang jual-beli TOM3</span><span data-lang="fr" hidden>Quelqu'un échange du TOM3</span></li>
+      <li><span class="ic"><svg viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate(-45 10 10)"><rect x="2.5" y="6.5" width="15" height="7" rx="3.5" fill="#fff" stroke="#3A2618" stroke-width="1.4"/><path d="M10 6.5h4a3.5 3.5 0 0 1 0 7h-4z" fill="#3FBF74" stroke="#3A2618" stroke-width="1.4"/></g></svg></span><span data-lang="en"><span class="nw">Pump.fun</span> sends a creator fee</span><span data-lang="ko" hidden><span class="nw">Pump.fun</span>이 크리에이터 수수료를 보내요</span><span data-lang="pt" hidden>O <span class="nw">Pump.fun</span> envia uma taxa de criador</span><span data-lang="de" hidden><span class="nw">Pump.fun</span> schickt eine Creator-Gebühr</span><span data-lang="id" hidden><span class="nw">Pump.fun</span> mengirim biaya kreator</span><span data-lang="fr" hidden><span class="nw">Pump.fun</span> envoie des frais de créateur</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h-2v3a3 3 0 0 1-6 0V6H7z" fill="#FF7E5F" stroke="#3A2618" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21h6M12 12v9" stroke="#3A2618" stroke-width="2" stroke-linecap="round"/></svg></span><span data-lang="en">to an account linked to tom3games</span><span data-lang="ko" hidden>tom3games와 연결된 계정으로</span><span data-lang="pt" hidden>para uma conta ligada ao tom3games</span><span data-lang="de" hidden>an ein mit tom3games verbundenes Konto</span><span data-lang="id" hidden>ke akun yang terhubung dengan tom3games</span><span data-lang="fr" hidden>vers un compte lié à tom3games</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2618" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5" fill="#fff"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".9" fill="#3A2618"/><circle cx="17.5" cy="13.5" r=".9" fill="#3A2618"/></svg></span><span data-lang="en">and helps me make more games</span><span data-lang="ko" hidden>게임을 더 만들 수 있어요</span><span data-lang="pt" hidden>e me ajuda a fazer mais jogos</span><span data-lang="de" hidden>und hilft mir, mehr Spiele zu machen</span><span data-lang="id" hidden>dan membantu saya membuat game</span><span data-lang="fr" hidden>et m'aide à faire plus de jeux</span></li>
     </ol>
     <p data-lang="en">When TOM3 is traded, <span class="nw">Pump.fun</span> sends a creator fee to an account linked to tom3games.<br>I want to be upfront about that.<br>It helps me keep making games.</p>
-    <p data-lang="ko" class="ko" hidden>TOM3가 거래되면 <span class="nw">Pump.fun</span>이 tom3games와 연결된 계정에 크리에이터 수수료를 보내요.<br>이 점은 숨기지 않고 말씀드리고 싶어요.<br>덕분에 게임을 계속 만들 수 있어요.</p>
+    <p data-lang="ko" class="ko" hidden>TOM3가 거래되면 <span class="nw">Pump.fun</span>이 tom3games와 연결된 계정에 크리에이터 수수료를 보내요.<br>이 점은 숨기지 않고 말씀드리고 싶어요.<br>덕분에 게임을 계속 만들 수 있어요.</p><p data-lang="pt" hidden>Quando o TOM3 é negociado, o <span class="nw">Pump.fun</span> envia uma taxa de criador para uma conta ligada ao tom3games.<br>Quero ser transparente quanto a isso.<br>Ela me ajuda a continuar fazendo jogos.</p><p data-lang="de" hidden>Wenn TOM3 gehandelt wird, schickt <span class="nw">Pump.fun</span> eine Creator-Gebühr an ein mit tom3games verbundenes Konto.<br>Das möchte ich offen sagen.<br>Sie hilft mir, weiter Spiele zu machen.</p><p data-lang="id" hidden>Saat TOM3 diperdagangkan, <span class="nw">Pump.fun</span> mengirim biaya kreator ke akun yang terhubung dengan tom3games.<br>Saya ingin jujur soal itu.<br>Biaya ini membantu saya terus membuat game.</p><p data-lang="fr" hidden>Quand du TOM3 est échangé, <span class="nw">Pump.fun</span> envoie des frais de créateur à un compte lié à tom3games.<br>Je tiens à vous le dire franchement.<br>Cela m'aide à continuer à faire des jeux.</p>
   </div>
 </section>
 
 <section class="blk rv">
   <h2 data-lang="en">A few gentle notes</h2>
-  <h2 data-lang="ko" hidden>가볍게 읽어 주세요</h2>
+  <h2 data-lang="ko" hidden>가볍게 읽어 주세요</h2><h2 data-lang="pt" hidden>Alguns avisos, com carinho</h2><h2 data-lang="de" hidden>Ein paar freundliche Hinweise</h2><h2 data-lang="id" hidden>Beberapa catatan ringan</h2><h2 data-lang="fr" hidden>Quelques petites précisions</h2>
   <ul class="notes">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span data-lang="en">This page is a thank-you, not investment advice.</span><span data-lang="ko" hidden>이 페이지는 감사의 마음을 담은 소개이고, 투자 조언이 아니에요.</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6 6 4-4 8 9M21 11v6h-6"/></svg><span data-lang="en">Token prices can drop a lot, even to zero.</span><span data-lang="ko" hidden>토큰 가격은 크게 떨어질 수 있고, 0이 될 수도 있어요.</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span data-lang="en"><span class="nw">Pump.fun</span> is for ages 18 and up and isn't available everywhere, so please check the rules where you live.</span><span data-lang="ko" hidden><span class="nw">Pump.fun</span>은 18세 이상만 이용할 수 있고 이용할 수 없는 나라도 있으니, 사는 곳의 규칙을 확인해 주세요.</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.5" r=".6"/></svg><span data-lang="en">The games stay free and never need crypto.</span><span data-lang="ko" hidden>게임은 앞으로도 무료이고 암호화폐가 필요 없어요.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span data-lang="en">This page is a thank-you, not investment advice.</span><span data-lang="ko" hidden>이 페이지는 감사의 마음을 담은 소개이고, 투자 조언이 아니에요.</span><span data-lang="pt" hidden>Esta página é um agradecimento, não uma recomendação de investimento.</span><span data-lang="de" hidden>Diese Seite ist ein Dankeschön, keine Anlageberatung.</span><span data-lang="id" hidden>Halaman ini adalah ucapan terima kasih, bukan saran investasi.</span><span data-lang="fr" hidden>Cette page est un remerciement, pas un conseil en investissement.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6 6 4-4 8 9M21 11v6h-6"/></svg><span data-lang="en">Token prices can drop a lot, even to zero.</span><span data-lang="ko" hidden>토큰 가격은 크게 떨어질 수 있고, 0이 될 수도 있어요.</span><span data-lang="pt" hidden>O preço de um token pode cair muito, até chegar a zero.</span><span data-lang="de" hidden>Token-Preise können stark fallen, sogar auf null.</span><span data-lang="id" hidden>Harga token bisa turun drastis, bahkan sampai nol.</span><span data-lang="fr" hidden>Le prix d'un token peut beaucoup baisser, jusqu'à zéro.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span data-lang="en"><span class="nw">Pump.fun</span> is for ages 18 and up and isn't available everywhere, so please check the rules where you live.</span><span data-lang="ko" hidden><span class="nw">Pump.fun</span>은 18세 이상만 이용할 수 있고 이용할 수 없는 나라도 있으니, 사는 곳의 규칙을 확인해 주세요.</span><span data-lang="pt" hidden>O <span class="nw">Pump.fun</span> é para maiores de 18 anos e não está disponível em todos os lugares, então confira as regras do lugar onde você mora.</span><span data-lang="de" hidden><span class="nw">Pump.fun</span> ist erst ab 18 Jahren und nicht überall verfügbar. Bitte prüfe die Regeln an deinem Wohnort.</span><span data-lang="id" hidden><span class="nw">Pump.fun</span> hanya untuk usia 18 tahun ke atas dan tidak tersedia di semua tempat, jadi mohon periksa aturan di tempat Anda tinggal.</span><span data-lang="fr" hidden><span class="nw">Pump.fun</span> est réservé aux 18 ans et plus et n'est pas disponible partout&nbsp;: vérifiez les règles de votre pays.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#E0603F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.5" r=".6"/></svg><span data-lang="en">The games stay free and never need crypto.</span><span data-lang="ko" hidden>게임은 앞으로도 무료이고 암호화폐가 필요 없어요.</span><span data-lang="pt" hidden>Os jogos continuam gratuitos e nunca exigem cripto.</span><span data-lang="de" hidden>Die Spiele bleiben kostenlos und brauchen nie Krypto.</span><span data-lang="id" hidden>Game tetap gratis dan tidak pernah membutuhkan kripto.</span><span data-lang="fr" hidden>Les jeux restent gratuits et n'ont jamais besoin de crypto.</span></li>
   </ul>
 </section>
 
@@ -253,15 +275,15 @@ footer a{font-weight:800;color:var(--ink)}
   <div class="tok">
     <svg class="mascot" viewBox="0 0 7 7" aria-hidden="true"><rect x="2" y="1" width="3" height="1" fill="#9DDBB2"/><rect x="1" y="2" width="5" height="1" fill="#9DDBB2"/><rect x="2" y="3" width="3" height="1" fill="#9DDBB2"/><rect x="3" y="4" width="1" height="1" fill="#9DDBB2"/><rect x="2" y="5" width="3" height="1" fill="#9DDBB2"/><rect class="eye" x="2.6" y="1.3" width=".42" height=".46" rx=".21" fill="#3A2618"/><rect class="eye" x="3.98" y="1.3" width=".42" height=".46" rx=".21" fill="#3A2618"/></svg>
     <div><b class="disp">TOM3</b><small><span class="nw">Pump.fun</span> · Solana</small></div>
-    <div class="ca"><code id="ca">723PWCzsu9yYy6Ntk7PVE8v7eHBMF8nR4nBAYx1upump</code><button class="copy" type="button" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span data-lang="en">Copy</span><span data-lang="ko" hidden>복사</span></button></div>
+    <div class="ca"><code id="ca">723PWCzsu9yYy6Ntk7PVE8v7eHBMF8nR4nBAYx1upump</code><button class="copy" type="button" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span data-lang="en">Copy</span><span data-lang="ko" hidden>복사</span><span data-lang="pt" hidden>Copiar</span><span data-lang="de" hidden>Kopieren</span><span data-lang="id" hidden>Salin</span><span data-lang="fr" hidden>Copier</span></button></div>
     <a class="cta" href="https://pump.fun/coin/723PWCzsu9yYy6Ntk7PVE8v7eHBMF8nR4nBAYx1upump" rel="sponsored noopener noreferrer" target="_blank">
       <svg class="pill" viewBox="0 0 20 20" aria-hidden="true"><g transform="rotate(-45 10 10)"><rect x="2.5" y="6.5" width="15" height="7" rx="3.5" fill="#fff" stroke="#3A2618" stroke-width="1.4"/><path d="M10 6.5h4a3.5 3.5 0 0 1 0 7h-4z" fill="#3FBF74" stroke="#3A2618" stroke-width="1.4"/></g></svg>
-      <span data-lang="en">Open on <span class="nw">Pump.fun</span></span><span data-lang="ko" hidden><span class="nw">Pump.fun</span>에서 보기</span>
+      <span data-lang="en">Open on <span class="nw">Pump.fun</span></span><span data-lang="ko" hidden><span class="nw">Pump.fun</span>에서 보기</span><span data-lang="pt" hidden>Abrir no <span class="nw">Pump.fun</span></span><span data-lang="de" hidden>Auf <span class="nw">Pump.fun</span> öffnen</span><span data-lang="id" hidden>Buka di <span class="nw">Pump.fun</span></span><span data-lang="fr" hidden>Ouvrir sur <span class="nw">Pump.fun</span></span>
       <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
     <a class="cta cta2" href="https://pump.fun/c/cb47e3f1-8efa-4632-a80d-591fe427d746/tom3games" rel="sponsored noopener noreferrer" target="_blank">
       <svg class="pill" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.2" fill="#fff" stroke="#3A2618" stroke-width="1.6"/><circle cx="16" cy="9" r="3.2" fill="#FFB020" stroke="#3A2618" stroke-width="1.6"/><path d="M2.5 19c.6-3 3-4.6 5.5-4.6s4.9 1.6 5.5 4.6M10.5 19c.6-3 3-4.6 5.5-4.6s4.9 1.6 5.5 4.6" fill="none" stroke="#3A2618" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span data-lang="en">Join the community</span><span data-lang="ko" hidden>커뮤니티 참여하기</span>
+      <span data-lang="en">Join the community</span><span data-lang="ko" hidden>커뮤니티 참여하기</span><span data-lang="pt" hidden>Entrar na comunidade</span><span data-lang="de" hidden>Der Community beitreten</span><span data-lang="id" hidden>Gabung ke komunitas</span><span data-lang="fr" hidden>Rejoindre la communauté</span>
       <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
@@ -271,7 +293,7 @@ footer a{font-weight:800;color:var(--ink)}
   <div class="art"><img src="img/together-960.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></div>
   <div>
     <div data-lang="en"><h2>Growing together</h2><p>It means a lot that a community formed around these small games.<br>I want to grow tom3games over the long run, one game at a time.<br>Thank you for being here this early.<br>I'll keep making good games.</p></div>
-    <div data-lang="ko" class="ko" hidden><h2>함께 키워 가요</h2><p>작은 게임들 곁에 커뮤니티가 생겼다는 게 정말 기뻐요.<br>tom3games를 오래오래, 한 작품씩 키워 가고 싶어요.<br>이렇게 일찍부터 함께해 주셔서 고마워요.<br>앞으로도 좋은 게임을 계속 만들어 갈게요.</p></div>
+    <div data-lang="ko" class="ko" hidden><h2>함께 키워 가요</h2><p>작은 게임들 곁에 커뮤니티가 생겼다는 게 정말 기뻐요.<br>tom3games를 오래오래, 한 작품씩 키워 가고 싶어요.<br>이렇게 일찍부터 함께해 주셔서 고마워요.<br>앞으로도 좋은 게임을 계속 만들어 갈게요.</p></div><div data-lang="pt" hidden><h2>Crescendo juntos</h2><p>Significa muito para mim que uma comunidade tenha surgido em torno desses joguinhos.<br>Quero fazer o tom3games crescer a longo prazo, um jogo de cada vez.<br>Obrigado por estar aqui desde o começo.<br>Vou continuar fazendo bons jogos.</p></div><div data-lang="de" hidden><h2>Gemeinsam wachsen</h2><p>Es bedeutet mir viel, dass rund um diese kleinen Spiele eine Community entstanden ist.<br>Ich möchte tom3games langfristig wachsen lassen, Spiel für Spiel.<br>Danke, dass du so früh dabei bist.<br>Ich mache weiter gute Spiele.</p></div><div data-lang="id" hidden><h2>Tumbuh bersama</h2><p>Saya sangat senang ada komunitas yang terbentuk di sekitar game-game kecil ini.<br>Saya ingin membesarkan tom3games dalam jangka panjang, satu game demi satu game.<br>Terima kasih sudah ada di sini sejak awal.<br>Saya akan terus membuat game yang bagus.</p></div><div data-lang="fr" hidden><h2>Grandir ensemble</h2><p>Ça compte énormément qu'une communauté se soit formée autour de ces petits jeux.<br>Je veux faire grandir tom3games sur la durée, un jeu à la fois.<br>Merci d'être là dès le début.<br>Je continuerai à faire de bons jeux.</p></div>
   </div>
 </section>
 
@@ -292,25 +314,55 @@ footer a{font-weight:800;color:var(--ink)}
   if(!reduce){var r=document.querySelectorAll('#m1 .bd rect'),n=r.length;for(var j=0;j<n;j++)r[j].style.animation='pop .5s cubic-bezier(.34,1.56,.64,1) '+((n-1-j)*.13+.15).toFixed(2)+'s both';
     document.querySelectorAll('#m1 .ck').forEach(function(e,ix){e.style.animation='pop .4s ease-out '+(.95+ix*.08)+'s both'})}
   // ゲームの帯（横丁の本当のゲーム画面）
-  var G=[['age-check','Age Check','나이 확인'],['nara-deer-jam','Deer Traffic Jam','사슴으로 교통정리'],['rush-hour-train','Rush Hour Train','만원 전철에 올라타라'],['date-phone','Caught on Your Phone','소개팅 중에 폰 보다 들키면'],['seat-hunter','Seat Hunter','좌석 헌터'],['honeytrap-konkatsu','Spot the Scammer','허니트랩을 간파하라!'],['urinal-king','URINAL KING','URINAL KING'],['kidoku-night','Left on Read','읽씹의 밤'],['matchapp-sagi','Real or Edited?','매칭 앱에서 진짜를 찾아라']];
+  var G=[['age-check',{en:'Age Check',ko:'나이 확인',pt:'Verificação de idade',de:'Altersprüfung',id:'Cek Usia',fr:"Contrôle d'âge"}],
+    ['nara-deer-jam',{en:'Deer Traffic Jam',ko:'사슴으로 교통정리',pt:'Engarrafamento de cervos',de:'Hirsch-Stau',id:'Macet Rusa',fr:'Embouteillage de cerfs'}],
+    ['rush-hour-train',{en:'Rush Hour Train',ko:'만원 전철에 올라타라',pt:'Trem na hora do rush',de:'Zug zur Stoßzeit',id:'Kereta Jam Sibuk',fr:'Train bondé'}],
+    ['date-phone',{en:'Caught on Your Phone',ko:'소개팅 중에 폰 보다 들키면',pt:'Pego no celular',de:'Beim Handy erwischt',id:'Ketahuan Main HP',fr:'Pris le nez dans son téléphone'}],
+    ['seat-hunter',{en:'Seat Hunter',ko:'좌석 헌터',pt:'Caçador de assentos',de:'Sitzplatzjäger',id:'Pemburu Kursi',fr:'Chasseur de sièges'}],
+    ['honeytrap-konkatsu',{en:'Spot the Scammer',ko:'허니트랩을 간파하라!',pt:'Identifique o golpista',de:'Erkenne den Betrüger',id:'Kenali Penipunya',fr:"Démasque l'arnaqueur"}],
+    ['urinal-king',{en:'URINAL KING',ko:'URINAL KING',pt:'URINAL KING',de:'URINAL KING',id:'URINAL KING',fr:'URINAL KING'}],
+    ['kidoku-night',{en:'Left on Read',ko:'읽씹의 밤',pt:'Visto e ignorado',de:'Gelesen und ignoriert',id:'Dibaca Doang',fr:'Vu, jamais répondu'}],
+    ['matchapp-sagi',{en:'Real or Edited?',ko:'매칭 앱에서 진짜를 찾아라',pt:'Real ou editado?',de:'Echt oder bearbeitet?',id:'Asli atau Editan?',fr:'Vrai ou retouché\u00a0?'}]];
   var tr=document.getElementById('track');
-  function belt(l){var o='';for(var rr=0;rr<2;rr++)for(var i=0;i<G.length;i++){var g=G[i];o+='<div class="g"'+(rr?' aria-hidden="true"':'')+'><a href="https://tom3games.com/'+l+'/games/'+g[0]+'/" target="_blank" rel="noopener"'+(rr?' tabindex="-1"':'')+'><img src="https://tom3games.com/img/g/'+g[0]+'-480.webp" width="480" height="252" alt="" loading="lazy" decoding="async"><span>'+(l==='ko'?g[2]:g[1])+'</span></a></div>'}tr.innerHTML=o}
+  var SITE={ko:'ko'};
+  function belt(l){var sl=SITE[l]||'en',o='';for(var rr=0;rr<2;rr++)for(var i=0;i<G.length;i++){var g=G[i];o+='<div class="g"'+(rr?' aria-hidden="true"':'')+'><a href="https://tom3games.com/'+sl+'/games/'+g[0]+'/" target="_blank" rel="noopener"'+(rr?' tabindex="-1"':'')+'><img src="https://tom3games.com/img/g/'+g[0]+'-480.webp" width="480" height="252" alt="" loading="lazy" decoding="async"><span>'+g[1][l]+'</span></a></div>'}tr.innerHTML=o}
   // 言語
+  var LS=['en','ko','pt','de','id','fr'];
+  var META={
+    en:['TOM3, a token from the tom3games community','TOM3 was started on Pump.fun by people in the community who wanted to support tom3games.','Started on Pump.fun by people who wanted to support tom3games.','en_US'],
+    ko:['TOM3, tom3games 커뮤니티에서 태어난 토큰','TOM3는 tom3games를 응원하고 싶었던 커뮤니티 분들이 Pump.fun에서 시작했어요.','tom3games를 응원하고 싶었던 분들이 Pump.fun에서 시작했어요.','ko_KR'],
+    pt:['TOM3, um token da comunidade tom3games','O TOM3 foi criado no Pump.fun por pessoas da comunidade que quiseram apoiar o tom3games.','Criado no Pump.fun por pessoas que quiseram apoiar o tom3games.','pt_BR'],
+    de:['TOM3, ein Token aus der tom3games-Community','TOM3 wurde auf Pump.fun von Leuten aus der Community gestartet, die tom3games unterstützen wollten.','Auf Pump.fun von Leuten gestartet, die tom3games unterstützen wollten.','de_DE'],
+    id:['TOM3, token dari komunitas tom3games','TOM3 dibuat di Pump.fun oleh orang-orang di komunitas yang ingin mendukung tom3games.','Dibuat di Pump.fun oleh orang-orang yang ingin mendukung tom3games.','id_ID'],
+    fr:['TOM3, un token né de la communauté tom3games','TOM3 a été lancé sur Pump.fun par des membres de la communauté qui voulaient soutenir tom3games.','Lancé sur Pump.fun par des personnes qui voulaient soutenir tom3games.','fr_FR']};
+  var COPY={en:['Copy','Copied'],ko:['복사','복사됨'],pt:['Copiar','Copiado'],de:['Kopieren','Kopiert'],id:['Salin','Tersalin'],fr:['Copier','Copié']};
+  var cur='en';
   var q=new URLSearchParams(location.search).get('lang');
-  var l=q==='ko'||q==='en'?q:((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en');
+  var nl=(navigator.language||'').toLowerCase().slice(0,2);
+  var l=LS.indexOf(q)>-1?q:(LS.indexOf(nl)>-1?nl:'en');
+  var swb=document.getElementById('swb'),swl=document.getElementById('swl'),swc=document.getElementById('swc');
+  function meta(sel,v){var e=document.querySelector(sel);if(e)e.setAttribute('content',v)}
   function set(x){
-    document.documentElement.lang=x;
+    cur=x;var m=META[x];
+    document.documentElement.lang=x;document.title=m[0];
+    meta('meta[name=description]',m[1]);meta('meta[property="og:title"]',m[0]);meta('meta[property="og:description"]',m[2]);meta('meta[property="og:locale"]',m[3]);
     document.querySelectorAll('[data-lang]').forEach(function(e){e.hidden=e.getAttribute('data-lang')!==x});
-    document.querySelectorAll('.sw button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===x)});
-    document.querySelectorAll('[data-home]').forEach(function(a){a.href='https://tom3games.com/'+x+'/'});
+    document.querySelectorAll('.sw li button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===x)});
+    swc.textContent=x.toUpperCase();
+    document.querySelectorAll('[data-home]').forEach(function(a){a.href='https://tom3games.com/'+(SITE[x]||'en')+'/'});
+    document.querySelector('#copy [data-lang="'+x+'"]').textContent=COPY[x][0];
     belt(x);
   }
-  document.querySelectorAll('.sw button').forEach(function(b){b.onclick=function(){set(b.getAttribute('data-l'))}});
+  function openSw(o){swl.hidden=!o;swb.setAttribute('aria-expanded',o)}
+  swb.onclick=function(e){e.stopPropagation();openSw(swl.hidden)};
+  document.querySelectorAll('.sw li button').forEach(function(b){b.onclick=function(){set(b.getAttribute('data-l'));openSw(false);swb.focus()}});
+  document.addEventListener('click',function(e){if(!swl.hidden&&!swl.contains(e.target))openSw(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!swl.hidden){openSw(false);swb.focus()}});
   set(l);
   // アドレスを写す
   var cp=document.getElementById('copy');
-  cp.onclick=function(){var t=document.getElementById('ca').textContent,sp=cp.querySelectorAll('span');
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){sp[0].textContent='Copied';sp[1].textContent='복사됨';setTimeout(function(){sp[0].textContent='Copy';sp[1].textContent='복사'},1600)})
+  cp.onclick=function(){var t=document.getElementById('ca').textContent,sp=cp.querySelector('[data-lang="'+cur+'"]'),x=cur;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){sp.textContent=COPY[x][1];setTimeout(function(){sp.textContent=COPY[x][0]},1600)})
     .catch(function(){var rg=document.createRange();rg.selectNodeContents(document.getElementById('ca'));var se=getSelection();se.removeAllRanges();se.addRange(rg)})};
   // 画面に入ったら出す
   var rv=document.querySelectorAll('.rv');
